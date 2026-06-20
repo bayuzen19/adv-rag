@@ -18,14 +18,15 @@ class Settings(BaseSettings):
     cache_ttl_embeddings: int = 604_800
     cache_ttl_rag: int = 3_600
     cache_ttl_sql_gen: int = 86_400
-    cache_ttl_result: int = 900
+    cache_ttl_sql_result: int = 900
     cache_ttl_intent: int = 86_400
 
     storage_backend: str="local"
     blob_storage_bucket: str="adv-rag-cache"
+    blob_storage_account_name: str = "zenblob01"
     blob_storage_connection_string: str=''
 
-    tavily_api_key = ''
+    tavily_api_key: str = ''
 
     jwt_secret: str = ""
     jwt_expiration_minutes: int = 60

@@ -61,7 +61,7 @@ async def _ping_openai() -> bool:
         return False
     
 @router.get("/admin/health")
-async def health_check() -> dict[str, any]:
+async def health_check() -> dict[str, Any]:
     results = await asyncio.gather(
         _ping_postgres(),
         _ping_qrant(),

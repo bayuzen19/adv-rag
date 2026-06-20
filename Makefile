@@ -1,5 +1,9 @@
 .PHONY: help install sync seed seed-data api streamlit eval eval-baseline eval-hybrid eval-rerank
 
+export UV_LINK_MODE := copy
+export COPYFILE_DISABLE := 1
+export UV_PROJECT_ENVIRONMENT := $(HOME)/.venvs/adv-rag
+
 help:
 	@echo "Available commands"
 	@echo ""
@@ -16,14 +20,15 @@ help:
 
 install:
 	uv python pin 3.12
-	uv venv --python 3.12
+	uv venv --python 3.12 $(UV_PROJECT_ENVIRONMENT)
+	ln -sfn $(UV_PROJECT_ENVIRONMENT) .venv
 	uv sync --extra dev
 
 sync:
 	uv sync --extra dev
 
 seed:
-	uv run python scripts/seed_db.py
+	@DATABASE_URL=postgresql://postgres:postgres@localhost:5433/adv_rag uv run python scripts/seed_db.py
 
 seed-docs:
 	uv run pytohn -c "from scripts.seed_db import seed_docs; seed_docs()"

@@ -1,5 +1,32 @@
+# Virtual Environment & Python dependencies
 .venv
-.env
-uv.lock
-noisy_data
+.venv/
 .python-version
+uv.lock
+
+# Environments
+.env
+
+# Raw / noisy corpus data
+noisy_data/
+
+# macOS files
+._*
+.DS_Store
+
+# Pycache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE configurations
+.vscode/
+.idea/
+
+# Testing & Linters cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Evaluation outputs / generated results
+eval/results/
